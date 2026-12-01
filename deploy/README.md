@@ -47,13 +47,17 @@ flowchart TD
 ## 2. Estructura de Artefactos de Despliegue
 
 ```text
+├── backend/
+│   ├── Dockerfile                # Compilación multi-stage: Maven 3.9 -> Eclipse Temurin JRE 17
+│   ├── .dockerignore             # Exclusiones de contexto del backend (target/, .mvn/, .git/)
+│   └── .env.example              # Plantilla segura de variables de entorno (Docker / Railway)
 ├── deploy/
 │   ├── docker/
 │   │   ├── Dockerfile.frontend   # Compilación multi-stage: Node 22 Alpine -> Nginx 1.27 Alpine
-│   │   ├── Dockerfile.backend    # Compilación multi-stage: Maven 3.9 -> Eclipse Temurin JRE 17
+│   │   ├── Dockerfile.backend    # Copia sincronizada del Dockerfile del backend
 │   │   └── nginx.conf            # Configuración hardened para SPA, Gzip, Healthcheck y Seguridad
 │   └── README.md                 # Esta documentación técnica de arquitectura
-├── .dockerignore                 # Exclusiones de contexto para optimización de imagen
+├── .dockerignore                 # Exclusiones de contexto para imagen frontend
 └── docker-compose.yml            # Orquestación declarativa multi-servicio (Frontend + Backend + DB)
 ```
 
@@ -128,3 +132,20 @@ docker compose down -v
 2. **Defensa en Profundidad (OWASP Headers):** Cabeceras HTTP estrictas (`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection`, `Referrer-Policy: strict-origin-when-cross-origin`).
 3. **Resiliencia & Healthchecks:** Sondeo continuo mediante `curl -f http://localhost:80/healthz` cada 15-30 segundos para garantizar auto-recuperación ante fallos.
 4. **Caché Inmutable:** Activos estáticos en `/assets/` configurados con `Cache-Control: public, max-age=31536000, immutable`, acelerando tiempos de carga en navegadores de evaluadores.
+
+---
+
+## 6. Despliegue en la Nube (Railway + MySQL)
+
+1. Crear un proyecto nuevo en **Railway** y agregar un servicio **MySQL** (`Database -> Add MySQL`).
+2. Agregar un segundo servicio desde GitHub (`Arelizoyarce/front_end_vitraglass`) y configurar **Root Directory** en `/backend` (detectará `backend/Dockerfile` automáticamente).
+3. Configurar en el servicio Backend las variables de entorno:
+   * `MYSQLHOST=${{MySQL.MYSQLHOST}}`
+   * `MYSQLPORT=${{MySQL.MYSQLPORT}}`
+   * `MYSQLDATABASE=${{MySQL.MYSQLDATABASE}}`
+   * `MYSQLUSER=${{MySQL.MYSQLUSER}}`
+   * `MYSQLPASSWORD=${{MySQL.MYSQLPASSWORD}}`
+   * `JWT_SECRET=<cadena_segura_32+_caracteres>`
+   * `CORS_ALLOWED_ORIGINS=https://frontendvitraglass.vercel.app,http://localhost:5173,http://localhost`
+   * `APP_SEED_ENABLED=true`
+4. En **Settings -> Networking**, generar el dominio público HTTPS (`Generate Domain`) y fijar el Healthcheck Path en `/actuator/health`.

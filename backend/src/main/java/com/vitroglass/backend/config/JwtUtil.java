@@ -3,17 +3,34 @@ package com.vitroglass.backend.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 
 @Component
 public class JwtUtil {
 
     private static final long EXPIRATION_MS = 86400000; // 24 horas
-    private final SecretKey key = Keys.secretKeyFor(
-            io.jsonwebtoken.SignatureAlgorithm.HS256);
+    private final SecretKey key;
+
+    public JwtUtil(@Value("${app.jwt.secret:VitroGlassEnterpriseDevSecretKey2026ChangeInProduction!}") String secret) {
+        this.key = deriveKey(secret);
+    }
+
+    private SecretKey deriveKey(String secret) {
+        try {
+            byte[] hash = MessageDigest.getInstance("SHA-256")
+                    .digest(secret.getBytes(StandardCharsets.UTF_8));
+            return Keys.hmacShaKeyFor(hash);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 no disponible para firmar JWT", e);
+        }
+    }
 
     public String generateToken(String correo, String rol) {
         return Jwts.builder()

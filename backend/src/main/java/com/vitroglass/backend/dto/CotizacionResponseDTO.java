@@ -1,109 +1,48 @@
 package com.vitroglass.backend.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class CotizacionResponseDTO {
 
-    private Integer id;
-    private Integer idCotizacion;
-    private String cliente;
-    private LocalDateTime fecha;
-    private String fechaEntrega;
-    private Integer items;
-    private Double total;
-    private String estado;
-    private List<DetalleResponseDTO> detalles;
+    public Integer idCotizacion;
+    public LocalDateTime fechaCotizacion;
+    public String estado;
+    public BigDecimal subtotal;
+    public BigDecimal impuesto;
+    public BigDecimal total;
+    public ClienteDTO cliente;
+    public UsuarioDTO usuario;
+    public List<DetalleDTO> detalles;
 
-    public CotizacionResponseDTO() {
+    public static class ClienteDTO {
+        public Integer idCliente;
+        public String nombres;
+        public String apellidos;
+        public String telefono;
+        public String correoElectronico;
+        public String direccion;
+        public String tipoCliente;
     }
 
-    public CotizacionResponseDTO(Integer idCotizacion, String cliente, LocalDateTime fecha, String fechaEntrega, Integer items, Double total, String estado, List<DetalleResponseDTO> detalles) {
-        this.id = idCotizacion;
-        this.idCotizacion = idCotizacion;
-        this.cliente = cliente;
-        this.fecha = fecha;
-        this.fechaEntrega = fechaEntrega;
-        this.items = items;
-        this.total = total;
-        this.estado = estado;
-        this.detalles = detalles;
+    public static class UsuarioDTO {
+        public Integer idUsuario;
+        public String nombres;
+        public String apellidos;
+        public String correoElectronico;
+        public String rol;
     }
 
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-        this.idCotizacion = id;
-    }
-
-    public Integer getIdCotizacion() {
-        return idCotizacion;
-    }
-
-    public void setIdCotizacion(Integer idCotizacion) {
-        this.idCotizacion = idCotizacion;
-        this.id = idCotizacion;
-    }
-
-    public String getCliente() {
-        return cliente;
-    }
-
-    public void setCliente(String cliente) {
-        this.cliente = cliente;
-    }
-
-    public LocalDateTime getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(LocalDateTime fecha) {
-        this.fecha = fecha;
-    }
-
-    public String getFechaEntrega() {
-        return fechaEntrega;
-    }
-
-    public void setFechaEntrega(String fechaEntrega) {
-        this.fechaEntrega = fechaEntrega;
-    }
-
-    public Integer getItems() {
-        return items;
-    }
-
-    public void setItems(Integer items) {
-        this.items = items;
-    }
-
-    public Double getTotal() {
-        return total;
-    }
-
-    public void setTotal(Double total) {
-        this.total = total;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
-
-    public List<DetalleResponseDTO> getDetalles() {
-        return detalles;
-    }
-
-    public void setDetalles(List<DetalleResponseDTO> detalles) {
-        this.detalles = detalles;
-        if (detalles != null) {
-            this.items = detalles.size();
-        }
+    public static class DetalleDTO {
+        public Integer idDetalleCotizacion;
+        public Integer idTipoVidrio;
+        public String nombreVidrio;
+        public String descripcionProducto;
+        public Double anchoMetros;
+        public Double altoMetros;
+        public Integer cantidad;
+        public BigDecimal precioUnitario;
+        public BigDecimal subtotal;
     }
 }

@@ -2,7 +2,7 @@ name: CI/CD - Verificación y Entrega Candidata (Vitraglass)
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "feat/docker-backend-deploy" ]
   pull_request:
     branches: [ "main" ]
 
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  verificacion:
-    name: Pruebas, compilación y versión candidata (CI/CD)
+  verificacion-frontend:
+    name: Frontend - Pruebas Vitest y Compilación Vite
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
@@ -32,5 +32,22 @@ jobs:
       - name: Compilar aplicación (versión candidata)
         run: npm run build
 
-      - name: Registrar etapa de entrega continua en nube
-        run: echo "Versión candidata compilada; despliegue en nube gestionado en Vercel."
+  verificacion-backend:
+    name: Backend - Pruebas Spring Boot y Empaquetado JAR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      - name: Ejecutar pruebas y empaquetar JAR
+        run: mvn -B -f backend/pom.xml test package
+
+      - name: Validar sintaxis Docker Compose
+        run: docker compose config --quiet
