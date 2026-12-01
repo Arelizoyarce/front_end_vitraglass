@@ -5,13 +5,13 @@ import com.vitroglass.backend.service.TipoVidrioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/tipos-vidrio")
-@CrossOrigin(origins = "*")
 public class TipoVidrioController {
 
     private final TipoVidrioService tipoVidrioService;
@@ -33,6 +33,7 @@ public class TipoVidrioController {
      * Endpoint administrativo: devuelve todo el catálogo (activos e inactivos).
      */
     @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<TipoVidrio>> listarTodosAdmin() {
         return ResponseEntity.ok(tipoVidrioService.listarTodos());
     }
@@ -49,6 +50,7 @@ public class TipoVidrioController {
      * Registra un nuevo tipo de vidrio en el catálogo maestro.
      */
     @PostMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TipoVidrio> crear(@RequestBody TipoVidrio tipoVidrio) {
         TipoVidrio creado = tipoVidrioService.crear(tipoVidrio);
         return ResponseEntity.status(HttpStatus.CREATED).body(creado);
@@ -58,6 +60,7 @@ public class TipoVidrioController {
      * Actualiza las especificaciones técnicas o costos de un vidrio existente.
      */
     @PutMapping("/admin/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<TipoVidrio> actualizar(@PathVariable Integer id, @RequestBody TipoVidrio datosActualizados) {
         TipoVidrio actualizado = tipoVidrioService.actualizar(id, datosActualizados);
         return ResponseEntity.ok(actualizado);
@@ -67,6 +70,7 @@ public class TipoVidrioController {
      * Desactiva lógicamente un tipo de vidrio del catálogo.
      */
     @DeleteMapping("/admin/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> desactivar(@PathVariable Integer id) {
         tipoVidrioService.desactivar(id);
         return ResponseEntity.noContent().build();

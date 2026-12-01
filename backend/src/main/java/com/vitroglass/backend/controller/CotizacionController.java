@@ -1,65 +1,142 @@
 package com.vitroglass.backend.controller;
 
 import com.vitroglass.backend.dto.CotizacionRequestDTO;
-import com.vitroglass.backend.dto.CotizacionResponseDTO;
+import com.vitroglass.backend.model.Cotizacion;
+import com.vitroglass.backend.service.BoletaService;
 import com.vitroglass.backend.service.CotizacionService;
+import com.vitroglass.backend.service.EmailService;
+import com.vitroglass.backend.service.PdfService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/cotizaciones")
-@CrossOrigin(origins = "*")
 public class CotizacionController {
 
-    private final CotizacionService cotizacionService;
+    @Autowired
+    private CotizacionService cotizacionService;
 
     @Autowired
-    public CotizacionController(CotizacionService cotizacionService) {
-        this.cotizacionService = cotizacionService;
-    }
+    private PdfService pdfService;
 
-    /**
-     * Registra una cotización con cálculo automático de áreas, subtotales y total general.
-     */
+    @Autowired
+    private EmailService emailService;
+
+    @Autowired
+    private BoletaService boletaService;
+
     @PostMapping
-    public ResponseEntity<CotizacionResponseDTO> crear(@RequestBody CotizacionRequestDTO requestDTO) {
-        CotizacionResponseDTO creada = cotizacionService.crearCotizacion(requestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(creada);
+    public Cotizacion crear(@RequestBody CotizacionRequestDTO dto) {
+        return cotizacionService.crear(dto);
     }
 
-    /**
-     * Lista todas las cotizaciones registradas para el panel comercial / dashboard.
-     */
     @GetMapping
-    public ResponseEntity<List<CotizacionResponseDTO>> listarTodas() {
-        return ResponseEntity.ok(cotizacionService.listarTodas());
+    public List<Cotizacion> listar() {
+        return cotizacionService.listarCotizaciones();
     }
 
-    /**
-     * Consulta el desglose completo de una cotización y sus piezas por ID.
-     */
     @GetMapping("/{id}")
-    public ResponseEntity<CotizacionResponseDTO> obtenerPorId(@PathVariable Integer id) {
-        return ResponseEntity.ok(cotizacionService.obtenerPorId(id));
+    public Cotizacion obtenerPorId(@PathVariable Integer id) {
+        return cotizacionService.obtenerPorId(id);
     }
 
-    /**
-     * Actualiza el estado comercial de la cotización y su fecha pactada de entrega.
-     */
+    @GetMapping("/estado/{estado}")
+    public List<Cotizacion> listarPorEstado(@PathVariable String estado) {
+        return cotizacionService.listarPorEstado(estado);
+    }
+
     @PutMapping("/{id}/estado")
-    public ResponseEntity<CotizacionResponseDTO> actualizarEstado(
-            @PathVariable Integer id,
-            @RequestBody Map<String, Object> body) {
+    public Cotizacion actualizarEstado(@PathVariable Integer id, @RequestBody Map<String, Object> body) {
+        String estado = body.get("estado") != null ? body.get("estado").toString() : null;
+        LocalDateTime fechaEntrega = parseFechaEntrega(body.get("fechaEntrega"));
+        return cotizacionService.actualizarEstado(id, estado, fechaEntrega);
+    }
 
-        String nuevoEstado = body.get("estado") != null ? body.get("estado").toString() : null;
-        String fechaEntrega = body.get("fechaEntrega") != null ? body.get("fechaEntrega").toString() : null;
+    @GetMapping("/{id}/pdf")
+    public ResponseEntity<byte[]> descargarPdf(@PathVariable Integer id) {
+        Cotizacion cotizacion = cotizacionService.obtenerPorId(id);
+        byte[] pdf = pdfService.generarCotizacionPdf(cotizacion);
+        String filename = "Cotizacion_" + String.format("%06d", id) + ".pdf";
 
-        CotizacionResponseDTO actualizada = cotizacionService.actualizarEstado(id, nuevoEstado, fechaEntrega);
-        return ResponseEntity.ok(actualizada);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf);
+    }
+
+    @PostMapping("/{id}/enviar-correo")
+    public ResponseEntity<Map<String, String>> enviarPorCorreo(@PathVariable Integer id) {
+        Cotizacion cotizacion = cotizacionService.obtenerPorId(id);
+        String correoCliente = cotizacion.getCliente().getCorreoElectronico();
+        if (correoCliente == null || correoCliente.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "El cliente no tiene correo electrónico registrado"));
+        }
+
+        byte[] pdf = pdfService.generarCotizacionPdf(cotizacion);
+        String nombreCliente = cotizacion.getCliente().getNombres() + " " + cotizacion.getCliente().getApellidos();
+        emailService.enviarCotizacionPorCorreo(correoCliente, nombreCliente, cotizacion.getIdCotizacion(), pdf);
+
+        return ResponseEntity.ok(Map.of("mensaje", "Cotización enviada al correo " + correoCliente));
+    }
+
+    @GetMapping("/{id}/boleta-pdf")
+    public ResponseEntity<byte[]> descargarBoleta(@PathVariable Integer id) {
+        Cotizacion cotizacion = cotizacionService.obtenerPorId(id);
+        if (!"COMPLETADO".equalsIgnoreCase(cotizacion.getEstado())) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        byte[] pdf = boletaService.generarBoletaPdf(cotizacion);
+        String filename = "Boleta_B001-" + String.format("%06d", id) + ".pdf";
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + filename)
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf);
+    }
+
+    @PostMapping("/{id}/enviar-boleta")
+    public ResponseEntity<Map<String, String>> enviarBoleta(@PathVariable Integer id) {
+        Cotizacion cotizacion = cotizacionService.obtenerPorId(id);
+        if (!"COMPLETADO".equalsIgnoreCase(cotizacion.getEstado())) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "Solo se puede enviar boleta de ventas completadas"));
+        }
+
+        String correoCliente = cotizacion.getCliente().getCorreoElectronico();
+        if (correoCliente == null || correoCliente.isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(Map.of("error", "El cliente no tiene correo electrónico registrado"));
+        }
+
+        byte[] pdf = boletaService.generarBoletaPdf(cotizacion);
+        String nombreCliente = cotizacion.getCliente().getNombres() + " " + cotizacion.getCliente().getApellidos();
+        String numeroBoleta = "B001-" + String.format("%06d", cotizacion.getIdCotizacion());
+        emailService.enviarBoletaPorCorreo(correoCliente, nombreCliente, numeroBoleta, pdf);
+
+        return ResponseEntity.ok(Map.of("mensaje", "Boleta enviada al correo " + correoCliente));
+    }
+
+    private LocalDateTime parseFechaEntrega(Object rawFecha) {
+        if (rawFecha == null) {
+            return null;
+        }
+        String text = rawFecha.toString().trim();
+        if (text.isEmpty()) {
+            return null;
+        }
+        if (text.length() == 10) {
+            return LocalDate.parse(text).atStartOfDay();
+        }
+        return LocalDateTime.parse(text);
     }
 }

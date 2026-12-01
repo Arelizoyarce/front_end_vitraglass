@@ -4,25 +4,34 @@ import java.util.List;
 
 public class CotizacionRequestDTO {
 
-    private String cliente;
+    private Integer idCliente;
+    private Integer idUsuario;
+    private String estado;
     private String fechaEntrega;
     private List<DetalleRequestDTO> detalles;
 
-    public CotizacionRequestDTO() {
+    public Integer getIdCliente() {
+        return idCliente;
     }
 
-    public CotizacionRequestDTO(String cliente, String fechaEntrega, List<DetalleRequestDTO> detalles) {
-        this.cliente = cliente;
-        this.fechaEntrega = fechaEntrega;
-        this.detalles = detalles;
+    public void setIdCliente(Integer idCliente) {
+        this.idCliente = idCliente;
     }
 
-    public String getCliente() {
-        return cliente;
+    public Integer getIdUsuario() {
+        return idUsuario;
     }
 
-    public void setCliente(String cliente) {
-        this.cliente = cliente;
+    public void setIdUsuario(Integer idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
 
     public String getFechaEntrega() {

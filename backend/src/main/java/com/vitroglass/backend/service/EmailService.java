@@ -10,13 +10,20 @@ import org.springframework.stereotype.Service;
 @Service
 public class EmailService {
 
-    @Autowired
+    @Autowired(required = false)
     private JavaMailSender mailSender;
+
+    private JavaMailSender requireMailSender() {
+        if (mailSender == null) {
+            throw new IllegalStateException("Servicio SMTP no configurado (MAIL_HOST / MAIL_USERNAME)");
+        }
+        return mailSender;
+    }
 
     public void enviarCotizacionPorCorreo(String destinatario, String nombreCliente,
                                            Integer numeroCotizacion, byte[] pdfBytes) {
         try {
-            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessage message = requireMailSender().createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
             helper.setTo(destinatario);
@@ -57,7 +64,7 @@ public class EmailService {
     public void enviarBoletaPorCorreo(String destinatario, String nombreCliente,
                                    String numeroBoleta, byte[] pdfBytes) {
     try {
-        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessage message = requireMailSender().createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
         helper.setTo(destinatario);

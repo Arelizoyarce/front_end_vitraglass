@@ -1,6 +1,6 @@
 package com.vitroglass.backend.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -9,57 +9,46 @@ public class DetalleCotizacion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_detalle")
-    private Integer idDetalle;
+    @Column(name = "id_detalle_cotizacion")
+    private Integer idDetalleCotizacion;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_cotizacion", nullable = false)
-    @JsonIgnore
+    @JsonBackReference
+    @ManyToOne
+    @JoinColumn(name = "id_cotizacion")
     private Cotizacion cotizacion;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "id_tipo_vidrio", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "id_tipo_vidrio")
     private TipoVidrio tipoVidrio;
 
-    @Column(nullable = false)
+    @Column(name = "descripcion_producto")
+    private String descripcionProducto;
+
+    @Column(name = "ancho_metros")
+    private Double anchoMetros;
+
+    @Column(name = "alto_metros")
+    private Double altoMetros;
+
+    @Column(name = "area_metros_cuadrados")
+    private Double areaMetrosCuadrados;
+
     private Integer cantidad;
 
-    @Column(nullable = false)
-    private Double ancho;
-
-    @Column(nullable = false)
-    private Double alto;
-
-    @Column(nullable = false)
-    private Double area;
-
-    @Column(name = "precio_unitario", nullable = false)
+    @Column(name = "precio_unitario")
     private Double precioUnitario;
 
-    @Column(nullable = false)
     private Double subtotal;
 
     public DetalleCotizacion() {
     }
 
-    public DetalleCotizacion(Integer idDetalle, Cotizacion cotizacion, TipoVidrio tipoVidrio, Integer cantidad, Double ancho, Double alto, Double area, Double precioUnitario, Double subtotal) {
-        this.idDetalle = idDetalle;
-        this.cotizacion = cotizacion;
-        this.tipoVidrio = tipoVidrio;
-        this.cantidad = cantidad;
-        this.ancho = ancho;
-        this.alto = alto;
-        this.area = area;
-        this.precioUnitario = precioUnitario;
-        this.subtotal = subtotal;
+    public Integer getIdDetalleCotizacion() {
+        return idDetalleCotizacion;
     }
 
-    public Integer getIdDetalle() {
-        return idDetalle;
-    }
-
-    public void setIdDetalle(Integer idDetalle) {
-        this.idDetalle = idDetalle;
+    public void setIdDetalleCotizacion(Integer idDetalleCotizacion) {
+        this.idDetalleCotizacion = idDetalleCotizacion;
     }
 
     public Cotizacion getCotizacion() {
@@ -78,36 +67,44 @@ public class DetalleCotizacion {
         this.tipoVidrio = tipoVidrio;
     }
 
+    public String getDescripcionProducto() {
+        return descripcionProducto;
+    }
+
+    public void setDescripcionProducto(String descripcionProducto) {
+        this.descripcionProducto = descripcionProducto;
+    }
+
+    public Double getAnchoMetros() {
+        return anchoMetros;
+    }
+
+    public void setAnchoMetros(Double anchoMetros) {
+        this.anchoMetros = anchoMetros;
+    }
+
+    public Double getAltoMetros() {
+        return altoMetros;
+    }
+
+    public void setAltoMetros(Double altoMetros) {
+        this.altoMetros = altoMetros;
+    }
+
+    public Double getAreaMetrosCuadrados() {
+        return areaMetrosCuadrados;
+    }
+
+    public void setAreaMetrosCuadrados(Double areaMetrosCuadrados) {
+        this.areaMetrosCuadrados = areaMetrosCuadrados;
+    }
+
     public Integer getCantidad() {
         return cantidad;
     }
 
     public void setCantidad(Integer cantidad) {
         this.cantidad = cantidad;
-    }
-
-    public Double getAncho() {
-        return ancho;
-    }
-
-    public void setAncho(Double ancho) {
-        this.ancho = ancho;
-    }
-
-    public Double getAlto() {
-        return alto;
-    }
-
-    public void setAlto(Double alto) {
-        this.alto = alto;
-    }
-
-    public Double getArea() {
-        return area;
-    }
-
-    public void setArea(Double area) {
-        this.area = area;
     }
 
     public Double getPrecioUnitario() {

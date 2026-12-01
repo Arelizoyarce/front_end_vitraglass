@@ -17,6 +17,11 @@ dist-ssr
 # Render caches
 docs/informes/audit_apa7_visual_inspection/
 
+# Java / Maven build artifacts
+backend/target/
+*.jar
+*.war
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
