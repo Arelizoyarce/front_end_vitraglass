@@ -8,8 +8,8 @@
 import axios from "axios";
 import { USE_MOCKS, delay, generarId } from "./mocks/mockHelpers";
 import { mockRegistros, mockVidrios } from "./mocks/mockData";
-
-const RUTA_API = "http://localhost:8080/api";
+import { API_URL } from "./apiConfig";
+const RUTA_API = API_URL;
 
 /**
  * Modifica el estado comercial de la cotización y fija la fecha de entrega acordada.

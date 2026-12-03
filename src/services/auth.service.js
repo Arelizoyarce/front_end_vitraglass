@@ -8,9 +8,9 @@
 import axios from "axios";
 import { USE_MOCKS, delay } from "./mocks/mockHelpers";
 import { mockUsuarios } from "./mocks/mockData";
+import { API_URL } from "./apiConfig";
 
-const RUTA_AUTENTICACION = "http://localhost:8080/api/auth";
-
+const RUTA_AUTENTICACION = `${API_URL}/auth`;
 /**
  * Valida credenciales e inicializa sesión persistiendo el token de seguridad.
  */

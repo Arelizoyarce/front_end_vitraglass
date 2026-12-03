@@ -8,6 +8,7 @@ import {
   descargarPdf,
   enviarPorCorreo
 } from './cotizacion.service'
+import { API_URL } from './apiConfig'
 
 vi.mock('axios')
 
@@ -31,7 +32,7 @@ describe('Servicio de Cotizaciones (cotizacion.service)', () => {
     axios.get.mockResolvedValueOnce({ data: mockData })
 
     const vidrios = await getTiposVidrio()
-    expect(axios.get).toHaveBeenCalledWith('http://localhost:8080/api/tipos-vidrio')
+    expect(axios.get).toHaveBeenCalledWith(`${API_URL}/tipos-vidrio`)
     expect(vidrios).toEqual(mockData)
   })
 
@@ -45,7 +46,7 @@ describe('Servicio de Cotizaciones (cotizacion.service)', () => {
     axios.post.mockResolvedValueOnce({ data: mockRespuesta })
 
     const respuesta = await createCotizacion(payload)
-    expect(axios.post).toHaveBeenCalledWith('http://localhost:8080/api/cotizaciones', payload)
+    expect(axios.post).toHaveBeenCalledWith(`${API_URL}/cotizaciones`, payload)
     expect(respuesta.id).toBe(101)
     expect(respuesta.estado).toBe('COTIZADO')
   })
@@ -55,7 +56,7 @@ describe('Servicio de Cotizaciones (cotizacion.service)', () => {
     axios.get.mockResolvedValueOnce({ data: mockCotizacion })
 
     const resultado = await getCotizacionById(45)
-    expect(axios.get).toHaveBeenCalledWith('http://localhost:8080/api/cotizaciones/45')
+    expect(axios.get).toHaveBeenCalledWith(`${API_URL}/cotizaciones/45`)
     expect(resultado.cliente).toBe('Constructora Alfa')
   })
 
@@ -65,7 +66,7 @@ describe('Servicio de Cotizaciones (cotizacion.service)', () => {
 
     const resultado = await updateEstadoCotizacion(45, 'EN PROCESO', '2026-11-30')
     expect(axios.put).toHaveBeenCalledWith(
-      'http://localhost:8080/api/cotizaciones/45/estado',
+      `${API_URL}/cotizaciones/45/estado`,
       { estado: 'EN PROCESO', fechaEntrega: '2026-11-30' }
     )
     expect(resultado.estado).toBe('EN PROCESO')
@@ -77,7 +78,7 @@ describe('Servicio de Cotizaciones (cotizacion.service)', () => {
 
     await descargarPdf(45)
     expect(axios.get).toHaveBeenCalledWith(
-      'http://localhost:8080/api/cotizaciones/45/pdf',
+      `${API_URL}/cotizaciones/45/pdf`,
       { responseType: 'blob' }
     )
     expect(window.URL.createObjectURL).toHaveBeenCalled()
@@ -87,7 +88,7 @@ describe('Servicio de Cotizaciones (cotizacion.service)', () => {
     axios.post.mockResolvedValueOnce({ data: { mensaje: 'Correo enviado con éxito' } })
 
     const respuesta = await enviarPorCorreo(45)
-    expect(axios.post).toHaveBeenCalledWith('http://localhost:8080/api/cotizaciones/45/enviar-correo')
+    expect(axios.post).toHaveBeenCalledWith(`${API_URL}/cotizaciones/45/enviar-correo`)
     expect(respuesta.mensaje).toBe('Correo enviado con éxito')
   })
 })
