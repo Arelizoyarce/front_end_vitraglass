@@ -8,8 +8,9 @@
 import axios from "axios";
 import { USE_MOCKS, delay, generarId } from "./mocks/mockHelpers";
 import { mockClientes } from "./mocks/mockData";
+import { API_URL } from "./apiConfig";
 
-const RUTA_CLIENTES = "http://localhost:8080/api/clientes";
+const RUTA_CLIENTES = `${API_URL}/clientes`;
 
 /**
  * Busca clientes registrados a partir del criterio de nombre o razón social.

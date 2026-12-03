@@ -8,8 +8,8 @@
 import axios from "axios";
 import { USE_MOCKS, delay, generarId } from "./mocks/mockHelpers";
 import { mockUsuarios } from "./mocks/mockData";
-
-const RUTA_USUARIOS = "http://localhost:8080/api/usuarios";
+import { API_URL } from "./apiConfig";
+const RUTA_USUARIOS = `${API_URL}/usuarios`;
 
 /**
  * Lista a todos los usuarios y colaboradores registrados en la plataforma.

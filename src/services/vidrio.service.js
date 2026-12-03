@@ -8,8 +8,8 @@
 import axios from "axios";
 import { USE_MOCKS, delay, generarId } from "./mocks/mockHelpers";
 import { mockVidrios } from "./mocks/mockData";
-
-const RUTA_TIPOS_VIDRIO = "http://localhost:8080/api/tipos-vidrio";
+import { API_URL } from "./apiConfig";
+const RUTA_TIPOS_VIDRIO = `${API_URL}/tipos-vidrio`;
 
 /**
  * Obtiene el catálogo completo de vidrios para administración y configuración.

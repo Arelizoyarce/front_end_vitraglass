@@ -8,8 +8,8 @@
 import axios from "axios";
 import { USE_MOCKS, delay } from "./mocks/mockHelpers";
 import { mockRegistros } from "./mocks/mockData";
-
-const RUTA_PEDIDOS = "http://localhost:8080/api/pedidos";
+import { API_URL } from "./apiConfig";
+const RUTA_PEDIDOS = `${API_URL}/pedidos`;
 
 /**
  * Recupera la lista de pedidos gestionados por el vendedor con sesión activa.
