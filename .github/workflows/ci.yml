@@ -31,6 +31,8 @@ jobs:
 
       - name: Compilar aplicación (versión candidata)
         run: npm run build
+        env:                                   # NUEVO
+          VITE_API_URL: https://backend-production-32d9f226.up.railway.app/api
 
   verificacion-backend:
     name: Backend - Pruebas Spring Boot y Empaquetado JAR
@@ -51,3 +53,39 @@ jobs:
 
       - name: Validar sintaxis Docker Compose
         run: docker compose config --quiet
+
+  # ===================== NUEVO =====================
+  imagenes-docker:
+    name: Contenedores - Construcción de imágenes
+    runs-on: ubuntu-latest
+    needs: [verificacion-frontend, verificacion-backend]
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir imagen del backend
+        run: docker build -t vitraglass/backend:ci ./backend
+
+      - name: Construir imagen del frontend
+        run: docker build -f deploy/docker/Dockerfile.frontend -t vitraglass/frontend:ci .
+
+  # ===================== NUEVO =====================
+  verificacion-despliegue:
+    name: Despliegue - Verificar servicios en la nube
+    runs-on: ubuntu-latest
+    needs: imagenes-docker
+    if: github.event_name == 'push'
+    continue-on-error: true
+    steps:
+      - name: Backend en Railway (health)
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" https://backend-production-32d9f226.up.railway.app/actuator/health || true)
+            echo "Intento $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          exit 1
+
+      - name: Frontend en Vercel
+        run: curl -fsS -o /dev/null https://front-end-vitraglass.vercel.app/
