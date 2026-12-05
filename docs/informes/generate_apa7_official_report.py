@@ -501,7 +501,7 @@ def generate_apa7_document():
     p_meta.paragraph_format.line_spacing = 1.25
     meta_lines = [
         "──────────────────────────────────────────────────────────",
-        "Entorno Cloud (Vercel CD): https://frontendvitraglass.vercel.app",
+        "Entorno Cloud (Vercel CD):  https://front-end-vitraglass.vercel.app",
         "Repositorio Oficial: https://github.com/Arelizoyarce/front_end_vitraglass",
         "Versión Candidata Auditada: v0.3.0-rc1 | Calificación Proyectada: 20.0 / 20.0"
     ]
@@ -631,14 +631,14 @@ def generate_apa7_document():
 
     add_apa7_heading_2(doc, "4.1 Configuración del Despliegue Automatizado en Vercel Edge Network")
     add_apa7_body_p(doc, 
-        "La Entrega Continua (CD) se articuló conectando el repositorio de GitHub con la red perimetral de Vercel (Vercel Inc., 2024) mediante webhooks automáticos. Cada merge en la rama 'main' dispara la compilación en la nube y su distribución global Anycast. La compilación se completa en 23 s, dejando la versión candidata operativa y accesible en la URL pública: https://frontendvitraglass.vercel.app.")
+        "La Entrega Continua (CD) se articuló conectando el repositorio de GitHub con la red perimetral de Vercel (Vercel Inc., 2024) mediante webhooks automáticos. Cada merge en la rama 'main' dispara la compilación en la nube y su distribución global Anycast. La compilación se completa en 23 s, dejando la versión candidata operativa y accesible en la URL pública:  https://front-end-vitraglass.vercel.app.")
 
     # Figura 4 APA 7: Vercel combo
     add_apa7_figure(doc, 
         "Figura 4", 
         "Panel de Producción en Vercel y Aplicación Web Desplegada en la Red Perimetral (Edge)",
         "figura_04_vercel_combo.png",
-        "Panel de control de Vercel certificando estado Ready en 23s junto a la interfaz web desplegada en la URL oficial: https://frontendvitraglass.vercel.app.",
+        "Panel de control de Vercel certificando estado Ready en 23s junto a la interfaz web desplegada en la URL oficial:  https://front-end-vitraglass.vercel.app.",
         width_in=4.9, space_before=2, space_after=1)
 
     add_apa7_heading_2(doc, "4.2 Documentación del Entorno Cloud y Badges en README.md (Sección 8)")
@@ -672,7 +672,7 @@ def generate_apa7_document():
         "Figura 6", 
         "Módulo de Nueva Cotización Operativo en el Entorno Cloud de Vercel con Cálculo Algorítmico",
         "figura_06_cotizacion_cloud.png",
-        "Interfaz web interactiva en https://frontendvitraglass.vercel.app ejecutando validaciones de cotización, selección de vidrio templado y cálculo automático de importes.",
+        "Interfaz web interactiva en  https://front-end-vitraglass.vercel.app ejecutando validaciones de cotización, selección de vidrio templado y cálculo automático de importes.",
         width_in=5.4, space_before=2, space_after=1)
 
     add_apa7_heading_2(doc, "5.2 Matriz de Pruebas de Aceptación y Control de Accesos (RBAC)")
@@ -725,7 +725,7 @@ def generate_apa7_document():
         ["Gestión de actividades", "Obligatorio", "Conforme", "Asignación de tareas a integrantes con fechas."],
         ["Seguimiento de incidencias", "Obligatorio", "Conforme", "Issues #45, #46 y #47 cerrados con commits."],
         ["Integración continua (CI)", "Obligatorio", "Conforme", "Pipeline en GitHub Actions con 15/15 tests aprobados."],
-        ["Entrega continua (CD) / Nube", "Obligatorio", "Conforme", "Despliegue Vercel: https://frontendvitraglass.vercel.app."],
+        ["Entrega continua (CD) / Nube", "Obligatorio", "Conforme", "Despliegue Vercel:  https://front-end-vitraglass.vercel.app."],
         ["Contenedores Docker", "Semana 18", "Planificado", "Arquitectura multi-stage reservada para Semana 18."]
     ]
     add_apa7_table(doc, 

@@ -7,7 +7,7 @@
     "version_candidata": "v0.3.0-rc1",
     "commit_base": "a8d0f7246ba33c010d2ec6d611d64cdb5638b585",
     "repositorio_oficial": "https://github.com/Arelizoyarce/front_end_vitraglass",
-    "url_produccion_vercel": "https://frontendvitraglass.vercel.app",
+    "url_produccion_vercel": " https://front-end-vitraglass.vercel.app",
     "fecha_certificacion": "2026-11-20T15:58:16.589062+00:00"
   },
   "equipo_desarrollo": [
@@ -120,7 +120,7 @@
   },
   "metricas_cd_vercel": {
     "plataforma": "Vercel Edge Network",
-    "endpoint": "https://frontendvitraglass.vercel.app",
+    "endpoint": " https://front-end-vitraglass.vercel.app",
     "protocolo": "HTTP/2 (h2) con TLS 1.3",
     "estado_http": 200,
     "tiempo_compilacion_cloud": "23s",

@@ -48,7 +48,7 @@ services:
       - DB_PASSWORD=${MYSQL_ROOT_PASSWORD:-admin}
       - JPA_DDL_AUTO=update
       - JWT_SECRET=${JWT_SECRET:-VitroGlassEnterpriseDockerComposeSecretKey2026!}
-      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost,http://localhost:80,https://frontendvitraglass.vercel.app}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost,http://localhost:80, https://front-end-vitraglass.vercel.app}
       - MAIL_HOST=${MAIL_HOST:-smtp.gmail.com}
       - MAIL_PORT=${MAIL_PORT:-587}
       - MAIL_USERNAME=${MAIL_USERNAME:-}

@@ -6,7 +6,7 @@
 **Hito Académico:** Avance de Proyecto Final 3 (APF3 — Semana 15)  
 **Fecha de Publicación:** 20 de Noviembre de 2026  
 **Commit Base:** `a8d0f7246ba33c010d2ec6d611d64cdb5638b585` (`main`)  
-**URL de Producción en Nube:** [https://frontendvitraglass.vercel.app](https://frontendvitraglass.vercel.app)  
+**URL de Producción en Nube:** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)  
 **Repositorio Oficial:** [https://github.com/Arelizoyarce/front_end_vitraglass](https://github.com/Arelizoyarce/front_end_vitraglass)  
 **Firma de Edición y Release:** `Digitalización, Maquetación & Release: Frankosyni (Φρανκοσύνη/Francus. @frankitoromas-tech)`
 
@@ -85,7 +85,7 @@ En estricto cumplimiento de la trazabilidad exigida por la UTP, cada incidencia 
 
 ### Pipeline de Entrega Continua (Vercel)
 - **Plataforma Nube:** Vercel Edge Network
-- **URL Pública:** [https://frontendvitraglass.vercel.app](https://frontendvitraglass.vercel.app)
+- **URL Pública:** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)
 - **Métricas de Despliegue:**
   - Build Duration: **23 segundos**
   - Disponibilidad HTTP: **200 OK**
@@ -176,7 +176,7 @@ npm run dev
 ```
 
 ### Credenciales de Evaluación Docente (Entorno en Nube)
-- **URL Nube:** [https://frontendvitraglass.vercel.app](https://frontendvitraglass.vercel.app)
+- **URL Nube:** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)
 - **Usuario Administrador:** `admin@vitraglass.com` | **Contraseña:** `admin123`
 - **Usuario Cotizador:** `vendedor@vitraglass.com` | **Contraseña:** `vendedor123`
 

@@ -146,7 +146,7 @@ Cada diapositiva integra diagramas conceptuales o evidencias gráficas extraída
    - Izquierda: Run #7 en estado Failure (rojo) demostrando la efectividad del Safe Gate ante un fallo asíncrono.
    - Derecha: Run #8 en estado Success (verde) demostrando la resolución en causa raíz y ejecución completa en 38 segundos.
 10. **Slide 10 (Gestión de Incidencias):** Captura de pantalla del tablero de GitHub Issues (2160 × 1350 px) mostrando los Issues #45, #46 y #47 cerrados formalmente mediante commits semánticos vinculados.
-11. **Slide 11 (Entrega Continua en Vercel):** Captura del panel de control de Vercel (632 × 767 px) certificando la URL canónica productiva `https://frontendvitraglass.vercel.app`, el protocolo HTTP/2 y el build en 23 segundos.
+11. **Slide 11 (Entrega Continua en Vercel):** Captura del panel de control de Vercel (632 × 767 px) certificando la URL canónica productiva ` https://front-end-vitraglass.vercel.app`, el protocolo HTTP/2 y el build en 23 segundos.
 12. **Slide 12 (Rúbrica y Docker Semana 18):** Matriz de 2 columnas desglosando los 6 criterios de la rúbrica UTP (20/20 pts) y la arquitectura multi-stage planeada para el Proyecto Final (<35 MB en Nginx Alpine y Docker Compose).
 
 ---

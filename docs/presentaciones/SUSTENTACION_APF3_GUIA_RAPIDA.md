@@ -5,7 +5,7 @@
 **Docente Evaluadora:** Ing. Jeymi Melanie Valdivia Eguiluz  
 **Proyecto Evaluado:** *VitraGlass — Sistema Web de Gestión y Cotizaciones para Vidrierías*  
 **Repositorio Oficial:** [`https://github.com/Arelizoyarce/front_end_vitraglass`](https://github.com/Arelizoyarce/front_end_vitraglass)  
-**Entorno Productivo Cloud:** [`https://frontendvitraglass.vercel.app`](https://frontendvitraglass.vercel.app)  
+**Entorno Productivo Cloud:** [` https://front-end-vitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app)  
 **Meta Académica:** **20.0 / 20.0 Puntos (Nivel Sobresaliente en Rúbrica)**  
 **Estructura Cronometrada:** **15:00 minutos netos de exposición grupal (5 integrantes × 3:00 minutos exactos)** + ronda de defensa técnica ante preguntas de jurado.  
 **Firma de Coach:** `Digitalización, Maquetación & Coaching: Frankosyni (Φρανκοσύνη/Francus. @frankitoromas-tech)`
@@ -201,7 +201,7 @@ Diapositivas: Slide 10 (Issues #45-#47), Slide 11 (Vercel CD) y Slide 12 (Evalua
 * **[Speech Textual]:**
   > "Respecto a la Entrega Continua exigida por la rúbrica, interconectamos el repositorio con la infraestructura perimetral de **Vercel Edge Network**.
   > El flujo opera con automatización absoluta: cada vez que un Pull Request supera las pruebas de Frank y se fusiona en `main`, un webhook notifica a Vercel, el cual provisiona un contenedor de compilación, ejecuta `npm run build` en **23 segundos** y publica la nueva versión en su red CDN Anycast global.
-  > La aplicación se encuentra activa y abierta para su evaluación en la URL oficial: `https://frontendvitraglass.vercel.app` bajo protocolo HTTPS y certificado TLS vigente.
+  > La aplicación se encuentra activa y abierta para su evaluación en la URL oficial: ` https://front-end-vitraglass.vercel.app` bajo protocolo HTTPS y certificado TLS vigente.
   > Hemos dispuesto en el README credenciales preconfiguradas para auditar tanto el perfil de Administrador (`admin@vitroglass.com`) como el de Vendedor (`sofia@vitroglass.com` / `carlos@vitroglass.com`)."
 
 #### 📌 Minuto 3 (14:00 - 15:00) — Balance de Rúbrica 20/20 y Hoja de Ruta Semana 18 (Docker)
@@ -314,7 +314,7 @@ La docente busca constatar si las incidencias fueron creadas a posteriori de for
 Si durante la sustentación la docente solicita una demostración en vivo o la red experimenta latencia, utilicen esta tabla rápida:
 
 ### ⚡ Credenciales de Acceso Cloud en Vivo:
-* **URL:** [`https://frontendvitraglass.vercel.app`](https://frontendvitraglass.vercel.app)
+* **URL:** [` https://front-end-vitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app)
 * **Perfil Administrador:** Usuario: `admin@vitroglass.com` | Clave: `admin123` (Acceso completo: Usuarios, Vidrios, Precios).
 * **Perfil Vendedor:** Usuario: `sofia@vitroglass.com` / `carlos@vitroglass.com` | Clave: `vendedor123` (Acceso restringido: Cotizaciones y Pedidos Propios).
 

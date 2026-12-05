@@ -4,7 +4,7 @@
 **Institución:** Universidad Tecnológica del Perú (UTP)  
 **Proyecto Evaluado:** *VitraGlass — Sistema Web de Gestión y Cotizaciones para Vidrierías*  
 **Repositorio Oficial:** [`https://github.com/Arelizoyarce/front_end_vitraglass`](https://github.com/Arelizoyarce/front_end_vitraglass)  
-**Despliegue en la Nube:** [`https://frontendvitraglass.vercel.app`](https://frontendvitraglass.vercel.app)  
+**Despliegue en la Nube:** [` https://front-end-vitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app)  
 **Documento Base Auditado:** `Lineamientos_Proyecto_Final_Herramientas_Desarrollo_2026II (1).pdf`  
 **Rol Auditor:** `rubric-auditor` (Swarm de Calidad & Aseguramiento Académico)  
 **Calificación Proyectada:** **20.0 / 20.0 Puntos (Nivel Sobresaliente)**  
@@ -66,7 +66,7 @@ El análisis abarca el árbol completo de control de versiones Git, el registro 
    - **Cumplimiento:** **100% Conforme.** Integración webhook Git en Vercel Edge Network que compila y publica automáticamente la versión candidata ante cada merge en `main` en 23 segundos promedio.
 6. **Uso de una plataforma en la nube para versión de prueba / entorno de despliegue:**
    - **Exigencia:** Despliegue en nube accesible públicamente.
-   - **Cumplimiento:** **100% Conforme.** Entorno productivo activo con alta disponibilidad en [`https://frontendvitraglass.vercel.app`](https://frontendvitraglass.vercel.app) certificado bajo protocolo HTTP/2 (código de respuesta `200 OK`).
+   - **Cumplimiento:** **100% Conforme.** Entorno productivo activo con alta disponibilidad en [` https://front-end-vitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app) certificado bajo protocolo HTTP/2 (código de respuesta `200 OK`).
 7. **Versión candidata del proyecto lista para la etapa final:**
    - **Exigencia:** Etiquetado o identificación de versión candidata hacia Semana 18.
    - **Cumplimiento:** **100% Conforme.** Release candidato `v0.9.0-rc` registrado en el repositorio con baseline arquitectónica congelada para la contenerización Docker de la Semana 18.
@@ -77,7 +77,7 @@ El análisis abarca el árbol completo de control de versiones Git, el registro 
 - [x] **Relación entre incidencia y commits/PRs:** Trazabilidad explícita con palabras clave de cierre (`Closes #45`, `Closes #46`, `Refs #47`) en commits `1c9605f`, `b0df8b9`, `b588558` y PR `#48`.
 - [x] **Ejecución exitosa del pipeline de CI:** Comprobada con la ejecución #8 (38 segundos) en GitHub Actions con 15/15 pruebas unitarias aprobadas.
 - [x] **Evidencia del flujo de CD o publicación:** Documentada con panel de control de Vercel en estado *Ready* y logs de compilación sin advertencias críticas.
-- [x] **URL de acceso al entorno en nube:** [`https://frontendvitraglass.vercel.app`](https://frontendvitraglass.vercel.app) con acceso libre para evaluación docente.
+- [x] **URL de acceso al entorno en nube:** [` https://front-end-vitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app) con acceso libre para evaluación docente.
 - [x] **Historial de ejecuciones del pipeline:** Documentada la secuencia cronológica demostrando resiliencia (Fallo inducido en Run #7 por prueba unitaria rota vs. Corrección exitosa en Run #8).
 - [x] **README actualizado con instrucciones y estado:** Cumple íntegramente con estructura modular, comandos de ejecución, variables de entorno y estado actual.
 
@@ -86,7 +86,7 @@ El análisis abarca el árbol completo de control de versiones Git, el registro 
 | Componente de Entrega | Requisito Oficial | Estado VitraGlass | Archivo / Ubicación |
 |---|---|:---:|---|
 | **Repositorio Actualizado** | Enlace público/activo con historial | **CONFORME** | [`https://github.com/Arelizoyarce/front_end_vitraglass`](https://github.com/Arelizoyarce/front_end_vitraglass) |
-| **Enlace Nube** | URL funcional del entorno | **CONFORME** | [`https://frontendvitraglass.vercel.app`](https://frontendvitraglass.vercel.app) |
+| **Enlace Nube** | URL funcional del entorno | **CONFORME** | [` https://front-end-vitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app) |
 | **Informe de Avance** | PDF formal de **6 a 8 páginas** | **CONFORME** | `docs/informes/INFORME_TECNICO_APF3_VITRAGLASS.pdf` (**Exactamente 8 páginas netas**, APA 7ma Edición) |
 | **Demostración y Diapositivas** | Explicación colaborativa del flujo | **CONFORME** | `docs/presentaciones/SUSTENTACION_APF3_VITRAGLASS.pptx` y `.pdf` (12 diapositivas, formato 16:9 widescreen) |
 

@@ -7,7 +7,7 @@
 **Fecha de Certificación:** 20 de Noviembre de 2026  
 **Versión Candidata Oficial:** [`v0.3.0-rc1`](../RELEASE_NOTES_v0.3.0-rc1.md)  
 **Commit SHA Base:** `a8d0f7246ba33c010d2ec6d611d64cdb5638b585` (`main`)  
-**URL de Producción (Vercel Edge):** [https://frontendvitraglass.vercel.app](https://frontendvitraglass.vercel.app)  
+**URL de Producción (Vercel Edge):** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)  
 **Repositorio Oficial en GitHub:** [https://github.com/Arelizoyarce/front_end_vitraglass](https://github.com/Arelizoyarce/front_end_vitraglass)  
 **Firma de Certificación y Empaquetado:** `Digitalización, Maquetación & Auditoría: Frankosyni (Φρανκοσύνη/Francus. @frankitoromas-tech)`
 
@@ -171,7 +171,7 @@ VitraGlass cuenta con una suite de **15 pruebas unitarias distribuidas en 4 mód
 
 El despliegue continuo de VitraGlass opera sobre **Vercel Edge Network**, garantizando réplicas distribuidas a nivel global con soporte nativo para HTTP/2 y certificados TLS 1.3 gestionados automáticamente:
 
-- **URL Pública en Producción:** [https://frontendvitraglass.vercel.app](https://frontendvitraglass.vercel.app)
+- **URL Pública en Producción:** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)
 - **Estado de Disponibilidad:** HTTP 200 OK (Verificado continuamente)
 - **Tiempo Promedio de Compilación en la Nube:** 23 segundos
 - **Auditoría de Seguridad HTTP:** Strict-Transport-Security (`max-age=63072000; includeSubDomains; preload`)
@@ -338,7 +338,7 @@ npm run build
 
 ### Paso 5: Comprobar el Despliegue en la Nube
 Abrir en el navegador web:
-👉 **[https://frontendvitraglass.vercel.app](https://frontendvitraglass.vercel.app)**
+👉 **[ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)**
 
 Credenciales de prueba para evaluación inmediata:
 - **Rol Administrador:** `admin@vitraglass.pe` / `Admin123!`
