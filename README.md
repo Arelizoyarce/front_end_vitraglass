@@ -1,15 +1,15 @@
 # VitraGlass — Frontend y Backend (vitraglass)
 
 [![CI/CD Pipeline](https://github.com/Arelizoyarce/front_end_vitraglass/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Arelizoyarce/front_end_vitraglass/actions/workflows/ci.yml)
-[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?style=flat&logo=vercel&logoColor=white)]( https://front-end-vitraglass.vercel.app)
-[![Release Candidate](https://img.shields.io/badge/Release-v0.3.0--rc1%20(APF3)-2563EB?style=flat&logo=git&logoColor=white)](https://github.com/Arelizoyarce/front_end_vitraglass/releases/tag/v0.3.0-rc1)
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?style=flat&logo=vercel&logoColor=white)](https://front-end-vitraglass.vercel.app)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-2563EB?style=flat&logo=git&logoColor=white)](https://github.com/Arelizoyarce/front_end_vitraglass/releases)
 [![Vitest Tests](https://img.shields.io/badge/Vitest-15%2F15%20Passing-6E9F18?style=flat&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 
 **VitraGlass** es un sistema web para administrar el proceso comercial de una vidriería. Combina una interfaz en React, una API REST en Spring Boot y una base de datos MySQL para gestionar clientes, usuarios, tipos de vidrio, cotizaciones y pedidos. También permite generar documentos PDF y solicitar su envío por correo con SMTP configurado.
 
-**Enlaces:** [Repositorio](https://github.com/Arelizoyarce/front_end_vitraglass) · [Aplicación web]( https://front-end-vitraglass.vercel.app) · [Salud de la API](https://backend-production-32d9f226.up.railway.app/actuator/health) · [Ejecuciones de CI](https://github.com/Arelizoyarce/front_end_vitraglass/actions) · [Incidencias](https://github.com/Arelizoyarce/front_end_vitraglass/issues)
+**Enlaces:** [Repositorio](https://github.com/Arelizoyarce/front_end_vitraglass) · [Aplicación web](https://front-end-vitraglass.vercel.app) · [Salud de la API](https://backend-production-32d9f226.up.railway.app/actuator/health) · [Ejecuciones de CI](https://github.com/Arelizoyarce/front_end_vitraglass/actions) · [Incidencias](https://github.com/Arelizoyarce/front_end_vitraglass/issues)
 
 ## 1. Tecnologías
 
@@ -311,14 +311,15 @@ Garantizar la estabilidad, integridad y calidad del frontend de **VitraGlass** a
 * **4. ¿Qué ventaja ofrece detectar un error antes de integrar más cambios?**  
   Permite aislar la causa raíz de inmediato con un costo de corrección mínimo (*shift-left testing*). Si se integra un cambio defectuoso a `main`, se contamina la base compartida, afectando a los demás integrantes del equipo e incrementando drásticamente el tiempo de depuración. La detección temprana garantiza que solo código probado y estable forme parte del producto entregable.
 
-## 8. Entrega Continua (CD), Despliegue en la Nube y Versión Candidata (APF3 - Semana 15)
+## 8. Entrega Continua (CD), Despliegue en la Nube y Versión de Producción (APF3 - Semana 15)
 
-### 8.1. Propósito, Estado de Versión Candidata y Entorno en la Nube
-Para el hito **APF3 (Semana 15)** de la asignatura *Herramientas de Desarrollo*, el equipo consolidó la integración continua y configuró la **Entrega Continua (CD)** hacia la plataforma en la nube **Vercel**, dejando disponible una versión candidata estable (`Release Candidate v0.3.0-rc1`) para auditoría técnica, pruebas funcionales por roles y evaluación académica.
+### 8.1. Propósito, Estado de Versión y Entorno en la Nube
+Para el hito **APF3 (Semana 15)** de la asignatura *Herramientas de Desarrollo*, el equipo consolidó la integración continua y configuró la **Entrega Continua (CD)** hacia la plataforma en la nube **Vercel** conectada al backend en **Railway**, dejando disponible una versión estable (`v1.0.0`) para auditoría técnica, pruebas funcionales por roles y evaluación académica.
 
-* **URL de Producción en la Nube:** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)
+* **URL Oficial de Producción en Vercel:** [https://front-end-vitraglass.vercel.app](https://front-end-vitraglass.vercel.app)
+* **API Backend en Railway:** [https://backend-production-32d9f226.up.railway.app](https://backend-production-32d9f226.up.railway.app)
 * **Plataforma de Despliegue (CD):** Vercel Edge Network
-* **Estado de la Versión:** `v0.3.0-rc1` (Rama `main` consolidada — Release: [`v0.3.0-rc1`](https://github.com/Arelizoyarce/front_end_vitraglass/releases/tag/v0.3.0-rc1))
+* **Estado de la Versión:** `v1.0.0` (Rama `main` consolidada — Releases: [`front_end_vitraglass/releases`](https://github.com/Arelizoyarce/front_end_vitraglass/releases))
 * **Mecanismo de Despliegue Continuo (CD):** Vercel se encuentra enlazado al repositorio de GitHub mediante webhooks automáticos. Cada commit o Pull Request validado e integrado en la rama `main` dispara de forma inmediata el proceso de construcción (*bundling*) y propagación global de artefactos estáticos en la red perimetral de Vercel en ~23 segundos, garantizando *Zero-Downtime Deployment*.
 
 ```
@@ -328,7 +329,7 @@ Para el hito **APF3 (Semana 15)** de la asignatura *Herramientas de Desarrollo*,
                                          [ Rama `main` ]
                                                 │ (Webhook CD)
                                                 ▼
-                                       [ Vercel Cloud (CD) ] ──>  https://front-end-vitraglass.vercel.app
+                                       [ Vercel Cloud (CD) ] ──> https://front-end-vitraglass.vercel.app ──> [ Railway API ]
 ```
 
 ### 8.2. Matriz de Trazabilidad de Incidencias (Issues APF3 - Criterio 8.2 Rúbrica)
@@ -337,8 +338,8 @@ En cumplimiento estricto del acápite **8.2 (Evidencias obligatorias)** de los l
 | Issue # | Título / Requerimiento Técnico | Tipo | Responsable | Commit / PR Vinculado | Estado | Resultado / Criterio de Aceptación |
 |:---:|---|:---:|:---:|:---:|:---:|---|
 | **#45** | Configurar entrega continua (CD) y despliegue en la nube | DevOps / CD | Jhair Juárez (`@jhair78`) | Commit [`1c9605f`](https://github.com/Arelizoyarce/front_end_vitraglass/commit/1c9605fc4ec290a4ff728caf14a6bc42e03f1d01) | **Cerrado** (Done) | Workflow `.github/workflows/ci.yml` actualizado con job `Pruebas, compilación y versión candidata (CI/CD)`. Se habilitó la vinculación con Vercel para despliegue automatizado ante cada integración en `main`. |
-| **#46** | Actualizar `README.md` con URL de entorno en nube y estado de versión candidata | Documentación | Jhair Juárez (`@jhair78`) / Frank Vargas (`@frankitoromas-tech`) | Commit [`b0df8b9`](https://github.com/Arelizoyarce/front_end_vitraglass/commit/b0df8b95c4b8ad8d65f16f64acd5c192a18a4801) / PR [#48](https://github.com/Arelizoyarce/front_end_vitraglass/pull/48) | **Cerrado** (Done) | Documentación técnica enriquecida con badges de estado, matriz de incidencias, enlace al entorno cloud en Vercel, credenciales de prueba y arquitectura de ejecución. |
-| **#47** | Validar flujo de autenticación JWT y cotizaciones en el entorno de nube | QA / Pruebas Cloud | Jhair Juárez (`@jhair78`) | Validación en Vercel [`frontendvitraglass.vercel.app`]( https://front-end-vitraglass.vercel.app) | **Cerrado** (Done) | Verificación exitosa en navegador: carga de la SPA en nube, inicio de sesión por roles (`ADMIN` y `VENDEDOR`), almacenamiento del token en `localStorage` y ruteo protegido sin caídas de servidor. |
+| **#46** | Actualizar `README.md` con URL de entorno en nube y estado de versión | Documentación | Jhair Juárez (`@jhair78`) / Frank Vargas (`@frankitoromas-tech`) | Commit [`b0df8b9`](https://github.com/Arelizoyarce/front_end_vitraglass/commit/b0df8b95c4b8ad8d65f16f64acd5c192a18a4801) / PR [#48](https://github.com/Arelizoyarce/front_end_vitraglass/pull/48) | **Cerrado** (Done) | Documentación técnica enriquecida con badges de estado, matriz de incidencias, enlace al entorno cloud en Vercel, credenciales de prueba y arquitectura de ejecución. |
+| **#47** | Validar flujo de autenticación JWT y cotizaciones en el entorno de nube | QA / Pruebas Cloud | Jhair Juárez (`@jhair78`) | Validación en Vercel [`front-end-vitraglass.vercel.app`](https://front-end-vitraglass.vercel.app) | **Cerrado** (Done) | Verificación exitosa en navegador: carga de la SPA en nube, inicio de sesión por roles (`ADMIN` y `VENDEDOR`), almacenamiento del token en `localStorage` y ruteo protegido sin caídas de servidor. |
 | **#19** | Servicio de cálculo de cotizaciones y endpoints REST | Backend / Feature | Frank Vargas (`@frankitoromas-tech`) | PR [#21](https://github.com/Arelizoyarce/front_end_vitraglass/pull/21) / Commit `863d29d` | **Cerrado** (Merged) | Algoritmo de cálculo de área ($m^2$), recargos por acabados y persistencia relacional de cotizaciones y detalles en MySQL. |
 | **#17** | Endpoints REST para catálogo y administración de vidrios | Backend / Feature | Joseph Silva (`@SugaAG`) | PR [#20](https://github.com/Arelizoyarce/front_end_vitraglass/pull/20) / Commit `a521420` | **Cerrado** (Merged) | Capa CRUD completa para gestión de vidrios (precios por metro cuadrado, grosor en mm y activación lógica). |
 | **#24** | Endpoints REST y capa de servicios de clientes | Backend / Feature | Cynthia Oyarce (`@Arelizoyarce`) | PR [#29](https://github.com/Arelizoyarce/front_end_vitraglass/pull/29) / Commit `b17856b` | **Cerrado** (Merged) | Servicios de consulta y registro de clientes comerciales con validación de datos de contacto. |
@@ -348,34 +349,34 @@ En cumplimiento estricto del acápite **8.2 (Evidencias obligatorias)** de los l
 
 ### 8.3. Credenciales y Guía de Validación en el Entorno Cloud
 
-Para facilitar la revisión por parte del docente y la comunidad académica, el despliegue en Vercel cuenta con cuentas de prueba preconfiguradas que permiten auditar los dos perfiles principales del sistema:
+Para facilitar la revisión por parte del docente y la comunidad académica, el despliegue en Vercel conectado a la API de Railway cuenta con cuentas de prueba preconfiguradas que permiten auditar los dos perfiles principales del sistema:
 
 | Perfil / Rol | Correo Electrónico | Contraseña de Prueba | Permisos y Vistas Accesibles | Restricciones de Seguridad |
 |---|---|:---:|---|---|
-| **Administrador (`ADMIN`)** | `admin@vitroglass.com` | `admin123` | • Acceso global al sistema.<br>• Visualización consolidada de **todas** las cotizaciones y pedidos en `/dashboard`.<br>• CRUD completo de usuarios en `/admin/usuarios`.<br>• Catálogo maestro de vidrios en `/admin/vidrios`. | Sin restricciones. Control total sobre el catálogo y usuarios. |
-| **Vendedor (`VENDEDOR`)** | `sofia@vitroglass.com`<br>*(o `carlos@vitroglass.com`)* | `vendedor123` | • Acceso exclusivo al Dashboard personal (`/dashboard`).<br>• Registro dinámico de cotizaciones en `/nueva-cotizacion`.<br>• Cálculo en tiempo real de áreas y presupuestos. | **Bloqueo estricto por `ProtectedRoute.jsx`:** Cualquier intento de acceder a `/admin/usuarios` o `/admin/vidrios` es interceptado y redirigido al Dashboard. |
+| **Administrador (`ADMIN`)** | `admin@vitroglass.com` | `Admin123!` | • Acceso global al sistema.<br>• Visualización consolidada de **todas** las cotizaciones y pedidos en `/dashboard`.<br>• CRUD completo de usuarios en `/admin/usuarios`.<br>• Catálogo maestro de vidrios en `/admin/vidrios`. | Sin restricciones. Control total sobre el catálogo y usuarios. |
+| **Vendedor (`VENDEDOR`)** | `sofia@vitroglass.com`<br>*(o `carlos@vitroglass.com`)* | `Vendedor123!` | • Acceso exclusivo al Dashboard personal (`/dashboard`).<br>• Registro dinámico de cotizaciones en `/nueva-cotizacion`.<br>• Cálculo en tiempo real de áreas y presupuestos. | **Bloqueo estricto por `ProtectedRoute.jsx`:** Cualquier intento de acceder a `/admin/usuarios` o `/admin/vidrios` es interceptado y redirigido al Dashboard. |
 
 #### Arquitectura de Ejecución de la Previsualización (Dual-Engine)
 El frontend desplegado en Vercel opera bajo una arquitectura desacoplada de alto rendimiento:
-1. **Modo Previsualización Cloud Autónoma (Mock Engine):**  
-   Para permitir que evaluadores y docentes naveguen por la aplicación en cualquier momento sin requerir una instancia de base de datos MySQL local encendida, el frontend incorpora una capa de servicios desacoplada (`src/services/mocks/`) con mutaciones en memoria y latencia simulada (`delay()`). Esta capa valida de forma determinista el ciclo completo de autenticación JWT, persistencia de sesión en `localStorage`, control de roles mediante `ProtectedRoute.jsx` y operaciones sobre el catálogo de vidrios y cotizaciones.
-2. **Modo Producción Conectado (Full Backend API):**  
+1. **Modo Producción Conectado (Full Backend API en Railway):**  
    Al configurar las variables de entorno en Vercel:
    ```env
-   VITE_API_URL=https://<api-host>/api
+   VITE_API_URL=https://backend-production-32d9f226.up.railway.app/api
    VITE_USE_MOCKS=false
    ```
-   El interceptor global de Axios redirige el 100% de las peticiones HTTP hacia el backend Spring Boot, inyectando de forma automática la cabecera `Authorization: Bearer <token>` para validar tokens criptográficos emitidos por el servidor.
+   El interceptor global de Axios redirige el 100% de las peticiones HTTP hacia el backend Spring Boot en Railway, inyectando de forma automática la cabecera `Authorization: Bearer <token>` para validar tokens criptográficos emitidos por el servidor.
+2. **Modo Previsualización Cloud Autónoma (Mock Engine):**  
+   Para entornos sin conexión a la base de datos, el frontend incorpora una capa de servicios desacoplada (`src/services/mocks/`) con mutaciones en memoria y latencia simulada (`delay()`). Esta capa valida de forma determinista el ciclo completo de autenticación JWT, persistencia de sesión en `localStorage`, control de roles mediante `ProtectedRoute.jsx` y operaciones sobre el catálogo de vidrios y cotizaciones.
 
 ### 8.4. Evidencias de Ejecución del Pipeline y Auditoría de Calidad
 * **Historial de Ejecuciones CI/CD en GitHub:** [https://github.com/Arelizoyarce/front_end_vitraglass/actions](https://github.com/Arelizoyarce/front_end_vitraglass/actions)
-* **Despliegue Activo en Vercel:** [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app)
+* **Despliegue Activo en Vercel:** [https://front-end-vitraglass.vercel.app](https://front-end-vitraglass.vercel.app)
 * **Comandos de Auditoría Local:**
   ```bash
   # Ejecutar suite de pruebas unitarias
   npm test
 
-  # Verificar compilación de producción para versión candidata
+  # Verificar compilación de producción
   npm run build
   ```
 
@@ -393,7 +394,7 @@ El proyecto **VitraGlass** implementa un modelo de gobernanza técnica y documen
 | **Plantilla de configuración del backend** | ENV | [`backend/.env.example`](backend/.env.example) | Variables de entorno de referencia para base de datos, JWT, CORS y correo. |
 | **Integración continua** | YAML | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Pruebas y builds automatizados del frontend y backend, validación de Compose y construcción de imágenes. |
 | **Ejecuciones del pipeline** | GitHub Actions | [Historial de Actions](https://github.com/Arelizoyarce/front_end_vitraglass/actions) | Historial de ejecuciones de integración continua. |
-| **Aplicación web** | Vercel | [frontendvitraglass.vercel.app]( https://front-end-vitraglass.vercel.app) | Acceso al frontend publicado. |
+| **Aplicación web** | Vercel | [front-end-vitraglass.vercel.app](https://front-end-vitraglass.vercel.app) | Acceso al frontend oficial publicado que consume Railway. |
 | **Estado de la API** | Railway | [Endpoint de salud](https://backend-production-32d9f226.up.railway.app/actuator/health) | Verificación del estado del servicio backend. |
 | **Seguimiento de incidencias** | GitHub | [Issues del repositorio](https://github.com/Arelizoyarce/front_end_vitraglass/issues) | Registro y seguimiento de incidencias del proyecto. |
 
@@ -412,11 +413,11 @@ npm test
 npm run build
 ```
 
-#### B. Validación de la Versión Candidata en la Nube
-1. Ingrese a la URL de producción: [ https://front-end-vitraglass.vercel.app]( https://front-end-vitraglass.vercel.app).
-2. Utilice las siguientes credenciales para auditar el control de acceso basado en roles:
-   - **Administrador (`ADMIN`):** `admin@vitroglass.com` | Clave: `admin123` (Acceso total: gestión de usuarios en `/admin/usuarios`, catálogo de vidrios en `/admin/vidrios` y visión global de cotizaciones en `/dashboard`).
-   - **Vendedor (`VENDEDOR`):** `sofia@vitroglass.com` *(o `carlos@vitroglass.com`)* | Clave: `vendedor123` (Acceso exclusivo a cotizaciones y pedidos propios; redirección forzada y bloqueo por `ProtectedRoute.jsx` ante cualquier intento de acceso a rutas administrativas).
+#### B. Validación de la Aplicación en la Nube
+1. Ingrese a la URL oficial de producción: [https://front-end-vitraglass.vercel.app](https://front-end-vitraglass.vercel.app).
+2. Utilice las siguientes credenciales válidas contra Railway para auditar el control de acceso basado en roles:
+   - **Administrador (`ADMIN`):** `admin@vitroglass.com` | Clave: `Admin123!` (Acceso total: gestión de usuarios en `/admin/usuarios`, catálogo de vidrios en `/admin/vidrios` y visión global de cotizaciones en `/dashboard`).
+   - **Vendedor (`VENDEDOR`):** `sofia@vitroglass.com` *(o `carlos@vitroglass.com`)* | Clave: `Vendedor123!` (Acceso exclusivo a cotizaciones y pedidos propios; redirección forzada y bloqueo por `ProtectedRoute.jsx` ante cualquier intento de acceso a rutas administrativas).
 
 ---
 
@@ -485,7 +486,7 @@ Para eliminar también el volumen persistente de la base de datos se puede ejecu
 
 El workflow de GitHub Actions contiene verificaciones para el frontend (instalación, pruebas Vitest y build de Vite), backend (pruebas y empaquetado Maven), sintaxis de Docker Compose y construcción de las imágenes de frontend y backend. También incluye sondas HTTP para las direcciones configuradas de Railway y Vercel; el job de comprobación del despliegue remoto está definido como no bloqueante (`continue-on-error`).
 
-La aplicación frontend se encuentra publicada en [Vercel]( https://front-end-vitraglass.vercel.app) y la API configurada en [Railway](https://backend-production-32d9f226.up.railway.app/actuator/health). La sonda de salud de la API responde `UP` al momento de preparar esta documentación. La disponibilidad de servicios externos puede variar.
+La aplicación frontend se encuentra publicada en [Vercel](https://front-end-vitraglass.vercel.app) y la API configurada en [Railway](https://backend-production-32d9f226.up.railway.app/actuator/health). La sonda de salud de la API responde `UP` al momento de preparar esta documentación. La disponibilidad de servicios externos puede variar.
 
 ### 10.5. Configuración de entorno y seguridad
 
@@ -494,5 +495,3 @@ La aplicación frontend se encuentra publicada en [Vercel]( https://front-end-vi
 - No publiques contraseñas, archivos `.env` ni secretos reales. Reemplaza cualquier valor predeterminado de desarrollo, en particular `JWT_SECRET` y las credenciales de MySQL, antes de exponer los servicios.
 - El sembrado inicial del backend crea estados de pedido, tipos de vidrio y cuentas de demostración cuando las tablas están vacías. Desactiva o configura adecuadamente esta opción para entornos compartidos.
 - El correo requiere credenciales SMTP válidas; sin ellas, las funciones de envío de documentos no quedan configuradas para su uso.
-
-
