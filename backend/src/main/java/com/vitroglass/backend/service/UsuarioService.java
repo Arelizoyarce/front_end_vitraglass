@@ -5,7 +5,9 @@ import com.vitroglass.backend.dto.LoginResponse;
 import com.vitroglass.backend.model.Usuario;
 import com.vitroglass.backend.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
@@ -48,17 +50,25 @@ private JwtUtil jwtUtil;
     
 
 public LoginResponse login(String correo, String contrasena) {
+    if (correo == null || correo.isBlank() || contrasena == null || contrasena.isBlank()) {
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Correo y contraseña requeridos");
+    }
+
     Optional<Usuario> usuarioOptional =
             usuarioRepository.findByCorreoElectronico(correo);
 
     if (usuarioOptional.isEmpty()) {
-        throw new RuntimeException("Usuario no encontrado");
+        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales inválidas");
     }
 
     Usuario usuario = usuarioOptional.get();
 
+    if ("INACTIVO".equalsIgnoreCase(usuario.getEstado())) {
+        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Usuario inactivo");
+    }
+
     if (!passwordEncoder.matches(contrasena, usuario.getContrasena())) {
-        throw new RuntimeException("Contraseña incorrecta");
+        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Credenciales inválidas");
     }
 
     String token = jwtUtil.generateToken(
