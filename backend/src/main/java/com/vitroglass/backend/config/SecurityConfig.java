@@ -28,7 +28,7 @@ public class SecurityConfig {
     @Autowired
     private JwtFilter jwtFilter;
 
-    @Value("${app.cors.allowed-origins:http://localhost:5173,http://localhost,http://localhost:80,https://frontendvitraglass.vercel.app}")
+    @Value("${app.cors.allowed-origins:http://localhost:5173,http://localhost,http://localhost:80, https://front-end-vitraglass.vercel.app}")
     private String allowedOriginsRaw;
 
     @Bean

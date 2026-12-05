@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(properties = {
 		"app.seed.enabled=true",
-		"app.cors.allowed-origins=http://localhost:5173,http://localhost,https://frontendvitraglass.vercel.app,https://*.vercel.app"
+		"app.cors.allowed-origins=http://localhost:5173,http://localhost, https://front-end-vitraglass.vercel.app,https://*.vercel.app"
 })
 class BackendApplicationTests {
 

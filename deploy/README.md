@@ -155,7 +155,7 @@ MYSQLDATABASE=${{MySQL.MYSQLDATABASE}}
 MYSQLUSER=${{MySQL.MYSQLUSER}}
 MYSQLPASSWORD=${{MySQL.MYSQLPASSWORD}}
 JWT_SECRET=<secreto_aleatorio_32+_caracteres>
-CORS_ALLOWED_ORIGINS=https://frontendvitraglass.vercel.app,http://localhost:5173,http://localhost,https://*.vercel.app
+CORS_ALLOWED_ORIGINS= https://front-end-vitraglass.vercel.app,http://localhost:5173,http://localhost,https://*.vercel.app
 APP_SEED_ENABLED=true
 ```
 

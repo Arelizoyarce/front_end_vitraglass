@@ -24,7 +24,7 @@ RUN npm ci --prefer-offline --no-audit
 COPY . .
 
 # Argumentos de construcción configurables
-ARG VITE_API_URL=https://frontendvitraglass.vercel.app/api
+ARG VITE_API_URL= https://front-end-vitraglass.vercel.app/api
 ARG VITE_USE_MOCKS=false
 
 # Inyección de variables de entorno para compilación con Vite
